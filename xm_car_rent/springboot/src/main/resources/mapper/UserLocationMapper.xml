@@ -1,0 +1,48 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.UserLocationMapper">
+
+    <insert id="insert" parameterType="com.example.entity.UserLocation" useGeneratedKeys="true" keyProperty="id">
+        insert into `user_location`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">user_id,</if>
+            <if test="lat != null">lat,</if>
+            <if test="lng != null">lng,</if>
+            <if test="accuracy != null">accuracy,</if>
+            <if test="time != null">time,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">#{userId},</if>
+            <if test="lat != null">#{lat},</if>
+            <if test="lng != null">#{lng},</if>
+            <if test="accuracy != null">#{accuracy},</if>
+            <if test="time != null">#{time},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.UserLocation">
+        update `user_location`
+        <set>
+            <if test="lat != null">
+                lat = #{lat},
+            </if>
+            <if test="lng != null">
+                lng = #{lng},
+            </if>
+            <if test="accuracy != null">
+                accuracy = #{accuracy},
+            </if>
+            <if test="time != null">
+                time = #{time},
+            </if>
+        </set>
+        where user_id = #{userId}
+    </update>
+
+    <delete id="deleteByUserId" parameterType="java.lang.Integer">
+        delete from `user_location` where user_id = #{userId}
+    </delete>
+
+</mapper>

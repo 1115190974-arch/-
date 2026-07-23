@@ -1,0 +1,152 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.CarMapper">
+
+    <select id="selectAll" resultType="com.example.entity.Car">
+        select car.*, category.name as categoryName, brand.name as brandName, city.name as cityName from `car`
+        left join category on car.category_id = category.id
+        left join brand on car.brand_id = brand.id
+        left join city on car.city_id = city.id
+        <where>
+            <if test="name != null"> and car.name like concat('%', #{name}, '%')</if>
+            <if test="cityId != null"> and car.city_id = #{cityId}</if>
+            <if test="categoryId != null"> and car.category_id = #{categoryId}</if>
+            <if test="brandId != null"> and car.brand_id = #{brandId}</if>
+        </where>
+        order by car.id desc
+    </select>
+
+    <select id="selectById" resultType="com.example.entity.Car">
+        select car.*, category.name as categoryName, brand.name as brandName, city.name as cityName from `car`
+        left join category on car.category_id = category.id
+        left join brand on car.brand_id = brand.id
+        left join city on car.city_id = city.id
+        where car.id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from `car`
+        where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.Car" useGeneratedKeys="true">
+        insert into `car`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="brandId != null">brand_id,</if>
+            <if test="categoryId != null">category_id,</if>
+            <if test="cityId != null">city_id,</if>
+            <if test="image != null">image,</if>
+            <if test="name != null">name,</if>
+            <if test="description != null">description,</if>
+            <if test="content != null">content,</if>
+            <if test="seats != null">seats,</if>
+            <if test="year != null">year,</if>
+            <if test="volume != null">volume,</if>
+            <if test="displacement != null">displacement,</if>
+            <if test="fuel != null">fuel,</if>
+            <if test="price != null">price,</if>
+            <if test="color != null">color,</if>
+            <if test="rentCount != null">rent_count,</if>
+            <if test="count != null">count,</if>
+            <if test="collect != null">collect,</if>
+            <if test="state != null">state,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="brandId != null">#{brandId},</if>
+            <if test="categoryId != null">#{categoryId},</if>
+            <if test="cityId != null">#{cityId},</if>
+            <if test="image != null">#{image},</if>
+            <if test="name != null">#{name},</if>
+            <if test="description != null">#{description},</if>
+            <if test="content != null">#{content},</if>
+            <if test="seats != null">#{seats},</if>
+            <if test="year != null">#{year},</if>
+            <if test="volume != null">#{volume},</if>
+            <if test="displacement != null">#{displacement},</if>
+            <if test="fuel != null">#{fuel},</if>
+            <if test="price != null">#{price},</if>
+            <if test="color != null">#{color},</if>
+            <if test="rentCount != null">#{rentCount},</if>
+            <if test="count != null">#{count},</if>
+            <if test="collect != null">#{collect},</if>
+            <if test="state != null">#{state},</if>
+        </trim>
+
+
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.Car">
+        update `car`
+        <set>
+            <if test="id != null">
+                id = #{id},
+            </if>
+            <if test="brandId != null">
+                brand_id = #{brandId},
+            </if>
+            <if test="categoryId != null">
+                category_id = #{categoryId},
+            </if>
+            <if test="cityId != null">
+                city_id = #{cityId},
+            </if>
+            <if test="image != null">
+                image = #{image},
+            </if>
+            <if test="name != null">
+                name = #{name},
+            </if>
+            <if test="description != null">
+                description = #{description},
+            </if>
+            <if test="content != null">
+                content = #{content},
+            </if>
+            <if test="seats != null">
+                seats = #{seats},
+            </if>
+            <if test="year != null">
+                year = #{year},
+            </if>
+            <if test="volume != null">
+                volume = #{volume},
+            </if>
+            <if test="displacement != null">
+                displacement = #{displacement},
+            </if>
+            <if test="fuel != null">
+                fuel = #{fuel},
+            </if>
+            <if test="price != null">
+                price = #{price},
+            </if>
+            <if test="color != null">
+                color = #{color},
+            </if>
+            <if test="rentCount != null">
+                rent_count = #{rentCount},
+            </if>
+            <if test="count != null">
+                count = #{count},
+            </if>
+            <if test="collect != null">
+                collect = #{collect},
+            </if>
+            <if test="state != null">
+                state = #{state},
+            </if>
+        </set>
+        where id = #{id}
+
+
+    </update>
+
+    <update id="updateAllCount">
+        update `car` set count = #{count}
+    </update>
+
+</mapper>

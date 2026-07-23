@@ -1,0 +1,104 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.OrdersMapper">
+
+    <select id="selectAll" resultType="com.example.entity.Orders">
+        select `orders`.*, car.name as carName, user.name as userName from `orders`
+        left join car on `orders`.car_id = car.id
+        left join user on `orders`.user_id = user.id
+        <where>
+            <if test="userId != null"> and `orders`.user_id = #{userId}</if>
+            <if test="carName != null"> and car.name like concat('%', #{carName}, '%')</if>
+        </where>
+        order by `orders`.id desc
+    </select>
+
+    <delete id="deleteById">
+        delete from `orders`
+        where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.Orders" useGeneratedKeys="true">
+        insert into `orders`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="carId != null">car_id,</if>
+            <if test="startTime != null">start_time,</if>
+            <if test="endTime != null">end_time,</if>
+            <if test="actualDate != null">actual_date,</if>
+            <if test="totalPrice != null">total_price,</if>
+            <if test="phone != null">phone,</if>
+            <if test="totalDays != null">total_days,</if>
+            <if test="state != null">state,</if>
+            <if test="description != null">description,</if>
+            <if test="address != null">address,</if>
+            <if test="rentPhone != null">rent_phone,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="carId != null">#{carId},</if>
+            <if test="startTime != null">#{startTime},</if>
+            <if test="endTime != null">#{endTime},</if>
+            <if test="actualDate != null">#{actualDate},</if>
+            <if test="totalPrice != null">#{totalPrice},</if>
+            <if test="phone != null">#{phone},</if>
+            <if test="totalDays != null">#{totalDays},</if>
+            <if test="state != null">#{state},</if>
+            <if test="description != null">#{description},</if>
+            <if test="address != null">#{address},</if>
+            <if test="rentPhone != null">#{rentPhone},</if>
+        </trim>
+
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.Orders">
+        update `orders`
+        <set>
+            <if test="id != null">
+                id = #{id},
+            </if>
+            <if test="userId != null">
+                user_id = #{userId},
+            </if>
+            <if test="carId != null">
+                car_id = #{carId},
+            </if>
+            <if test="startTime != null">
+                start_time = #{startTime},
+            </if>
+            <if test="endTime != null">
+                end_time = #{endTime},
+            </if>
+            <if test="actualDate != null">
+                actual_date = #{actualDate},
+            </if>
+            <if test="totalPrice != null">
+                total_price = #{totalPrice},
+            </if>
+            <if test="phone != null">
+                phone = #{phone},
+            </if>
+            <if test="totalDays != null">
+                total_days = #{totalDays},
+            </if>
+            <if test="state != null">
+                state = #{state},
+            </if>
+            <if test="description != null">
+                description = #{description},
+            </if>
+            <if test="address != null">
+                address = #{address},
+            </if>
+            <if test="rentPhone != null">
+                rent_phone = #{rentPhone},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>

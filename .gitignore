@@ -1,0 +1,25 @@
+# 用户上传文件
+/files/
+
+# Maven 编译输出
+/xm_car_rent/springboot/target/
+/xm_car_rent/springboot/*.log
+
+# Node 依赖和构建输出
+/xm_car_rent/vue/node_modules/
+/xm_car_rent/vue/dist/
+/xm_car_rent/vue/.env.local
+/xm_car_rent/vue/.env.*.local
+
+# IDE 配置
+/.idea/
+/xm_car_rent/springboot/.idea/
+/xm_car_rent/vue/.idea/
+*.iml
+
+# 日志文件
+*.log
+
+# 系统文件
+.DS_Store
+Thumbs.db
